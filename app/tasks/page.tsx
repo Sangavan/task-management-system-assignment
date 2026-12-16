@@ -7,6 +7,7 @@ import TaskFilters from "@/components/tasks/TaskFilters";
 import TaskList from "@/components/tasks/TaskList";
 import DeleteConfirmModal from "@/components/tasks/DeleteConfirmModal";
 import SuccessModal from "@/components/tasks/SuccessModal";
+import FloatingContactButton from "@/components/tasks/FloatingContactButton";
 
 interface Task {
   id: string;
@@ -208,6 +209,7 @@ export default function TasksPage() {
 
       handleCancelForm();
       setCurrentPage(1);
+      await fetchTasks();
 
       setSuccessMessage("Task created successfully!");
     } catch (error) {
@@ -343,7 +345,7 @@ export default function TasksPage() {
   ).length;
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-blue-100 via-blue-50 to-indigo-100 px-4 py-8 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-linear-to-br from-blue-100 via-blue-50 to-indigo-100 px-4 py-8 sm:px-6 lg:px-8">
 
       <div className="mx-auto max-w-7xl">
 
@@ -530,7 +532,7 @@ export default function TasksPage() {
                 handleCancelForm();
                 setIsFormOpen(true);
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-800 px-5 py-3 text-sm font-bold text-white shadow-md shadow-blue-200 transition hover:-translate-y-0.5 hover:from-blue-700 hover:to-blue-900 hover:shadow-lg"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-blue-600 to-blue-800 px-5 py-3 text-sm font-bold text-white shadow-md shadow-blue-200 transition hover:-translate-y-0.5 hover:from-blue-700 hover:to-blue-900 hover:shadow-lg"
             >
               <span className="text-lg leading-none">+</span>
               Create Task
@@ -665,6 +667,9 @@ export default function TasksPage() {
           onClose={() => setSuccessMessage("")}
         />
       )}
+
+      {/* Floating Contact Button */}
+      <FloatingContactButton />
 
     </main>
   );

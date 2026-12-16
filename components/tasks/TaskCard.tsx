@@ -43,7 +43,7 @@ export default function TaskCard({
     <div className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl">
 
       {/* Left Accent Line */}
-      <div className="absolute bottom-0 left-0 top-0 w-1 bg-gradient-to-b from-blue-500 to-indigo-500 opacity-70 transition group-hover:opacity-100" />
+      <div className="absolute bottom-0 left-0 top-0 w-1 bg-linear-to-b from-blue-500 to-indigo-500 opacity-70 transition group-hover:opacity-100" />
 
       <div className="flex flex-col gap-5 p-5 pl-6 sm:p-6 sm:pl-7 sm:flex-row sm:items-center sm:justify-between">
 
